@@ -1,4 +1,3 @@
-
 ---
 name: deepen-the-task
 description: Transform shallow tasks and prompts into professionally rigorous, evidence-driven, empirically investigated, and independently verifiable tasks without unnecessarily expanding their scope. Identify professional gaps, primary source materials, domain-specific methods and tools, empirical experiments, and objective verification criteria before producing a ready-to-use rewritten prompt.
