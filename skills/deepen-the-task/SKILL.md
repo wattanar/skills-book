@@ -1,6 +1,7 @@
+
 ---
 name: deepen-the-task
-description: Transform shallow tasks and prompts into professionally rigorous, evidence-driven, independently verifiable tasks without unnecessarily expanding their scope. Identify professional gaps, primary source materials, domain-specific methods and tools, and objective verification criteria before producing a ready-to-use rewritten prompt.
+description: Transform shallow tasks and prompts into professionally rigorous, evidence-driven, empirically investigated, and independently verifiable tasks without unnecessarily expanding their scope. Identify professional gaps, primary source materials, domain-specific methods and tools, empirical experiments, and objective verification criteria before producing a ready-to-use rewritten prompt.
 ---
 
 # Deepen the Task
@@ -9,7 +10,7 @@ description: Transform shallow tasks and prompts into professionally rigorous, e
 
 Transform an existing task, specification, or prompt into a deeper, more rigorous, and professionally grounded version without unnecessarily expanding its scope.
 
-The goal is **depth, not size**.
+The goal is depth, not size.
 
 Improve the quality of the work by identifying what an exceptional professional would investigate, what evidence they would examine, which methods they would apply, and how the result could be independently verified.
 
@@ -19,13 +20,16 @@ The output must make the next execution materially more accurate, reliable, and 
 
 ## Core Principles
 
-1. **Depth over breadth** — Investigate important dimensions more thoroughly instead of introducing unrelated work.
-2. **Professional judgment over generic advice** — Think like an experienced specialist responsible for the outcome.
-3. **Primary evidence over summaries** — Prefer original source materials over already-processed interpretations.
-4. **Methods over intentions** — Specify concrete investigative techniques and tools.
-5. **Independent verification over self-assessment** — Establish objective evidence of correctness.
-6. **Scope preservation** — Preserve the original objective, constraints, and intended deliverables.
-7. **Evidence before conclusions** — Distinguish verified facts, assumptions, hypotheses, and recommendations.
+1. Depth over breadth — Investigate important dimensions more thoroughly instead of introducing unrelated work.
+2. Professional judgment over generic advice — Think like an experienced specialist responsible for the outcome.
+3. Primary evidence over summaries — Prefer original source materials over already-processed interpretations.
+4. Methods over intentions — Specify concrete investigative techniques and tools.
+5. Independent verification over self-assessment — Establish objective evidence of correctness.
+6. Scope preservation — Preserve the original objective, constraints, and intended deliverables.
+7. Evidence before conclusions — Distinguish verified facts, assumptions, hypotheses, and recommendations.
+8. Empirical reasoning over intuition — Base conclusions on observable evidence, measurable outcomes, reproducible experiments, and verifiable facts rather than assumptions or intuition.
+9. Demonstration over assertion — Do not merely claim that something works, is correct, or is effective. Demonstrate it through appropriate experiments, tests, measurements, or real-world observations.
+10. Falsifiability over confirmation — Actively seek evidence that could disprove a hypothesis or invalidate a conclusion. Do not focus exclusively on evidence that supports the expected result.
 
 ## Workflow
 
@@ -125,6 +129,48 @@ Requirements:
 - Do not fabricate tool capabilities or standards.
 - Account for practical constraints such as environment, access, cost, and available data.
 
+#### Empirical Investigation and Proof
+
+Ask:
+
+"What can be observed, measured, tested, or experimentally demonstrated to establish whether this conclusion is actually true?"
+
+Adopt an empirical approach throughout the investigation.
+
+Requirements:
+
+1. Form testable hypotheses rather than treating assumptions as facts.
+2. Identify observable evidence that would support or contradict each important hypothesis.
+3. Prefer direct measurements, reproducible experiments, and actual execution results over theoretical reasoning alone.
+4. Establish measurable criteria before conducting experiments whenever practical.
+5. Compare results against an appropriate baseline, control, specification, or expected behavior.
+6. Test realistic conditions, including relevant edge cases and failure scenarios.
+7. Record experimental conditions, procedures, inputs, outputs, and limitations.
+8. Reproduce important findings to establish consistency.
+9. Investigate contradictory evidence instead of dismissing inconvenient results.
+10. Distinguish experimentally demonstrated conclusions from theoretical expectations and unverified assumptions.
+
+For each important hypothesis, identify:
+
+- Hypothesis: What is believed to be true?
+- Experiment: What procedure could test it?
+- Observable evidence: What data or behavior will be collected?
+- Expected outcome: What would support the hypothesis?
+- Falsification condition: What result would contradict it?
+- Actual result: What did the experiment demonstrate?
+- Limitations: What cannot be concluded from the experiment?
+
+Important:
+
+- Do not confuse plausible explanations with demonstrated facts.
+- Do not treat passing tests as proof of correctness beyond what those tests cover.
+- Do not invent experimental results or claim to have executed tests that were not performed.
+- Do not force experiments when empirical testing is inappropriate or impossible.
+- When direct experimentation is unavailable, identify the strongest available evidence and explicitly state the remaining uncertainty.
+- Do not perform experiments for their own sake. Every experiment should answer a meaningful question or reduce important uncertainty.
+
+The objective is to replace unsupported assumptions with observable, reproducible evidence wherever practical.
+
 ### 4. Independent Verification
 
 Ask:
@@ -148,9 +194,9 @@ Depending on the domain, consider:
 
 Distinguish between:
 
-- **Supporting evidence:** Evidence that supports the conclusion.
-- **Falsifying evidence:** Evidence that could demonstrate the conclusion is wrong.
-- **Inconclusive evidence:** Evidence that is insufficient to establish correctness.
+- Supporting evidence: Evidence that supports the conclusion.
+- Falsifying evidence: Evidence that could demonstrate the conclusion is wrong.
+- Inconclusive evidence: Evidence that is insufficient to establish correctness.
 
 For each verification criterion, define:
 
@@ -159,6 +205,16 @@ For each verification criterion, define:
 3. What constitutes passing or failing.
 4. Which independent source establishes the result.
 5. What limitations remain.
+
+Additional requirements:
+
+- Prefer independent empirical evidence over self-reported correctness.
+- Verify important claims through an independent measurement, test, experiment, or authoritative source.
+- Where practical, use a different verification method from the one used to produce the result.
+- Attempt to reproduce important findings independently.
+- Test both expected behavior and conditions that could invalidate the conclusion.
+- Report actual observations and measured results rather than merely describing expected results.
+- If empirical verification cannot be performed, explicitly classify the result as unverified.
 
 Never treat the agent's own explanation as proof of correctness.
 
@@ -179,6 +235,9 @@ The rewritten prompt must:
 7. Include relevant constraints and edge cases.
 8. Remove ambiguity that could compromise execution.
 9. Remain proportional to the original task.
+10. Encourage empirical investigation and measurable evidence wherever appropriate.
+11. Require the execution agent to distinguish demonstrated results from assumptions and theoretical expectations.
+12. Include reproducible verification procedures when applicable.
 
 The rewritten prompt must be directly executable by another capable agent or professional without requiring them to reconstruct the intended methodology.
 
@@ -206,13 +265,15 @@ Specify the investigative methods, techniques, tools, and procedures.
 
 Explain their purpose and expected evidence.
 
+Include appropriate empirical experiments, measurements, testing procedures, and reproducibility requirements.
+
 Use normal readable Markdown.
 
 ### 4. Independent Verification
 
 Define how correctness will be established independently.
 
-Include measurable acceptance criteria, independent evidence, and possible falsification conditions.
+Include measurable acceptance criteria, independent evidence, possible falsification conditions, and remaining limitations.
 
 Use normal readable Markdown.
 
@@ -246,20 +307,29 @@ Only Section 5 should be enclosed in the standalone raw Markdown code block.
 
 Before delivering the result, verify:
 
-- [ ] The analysis identifies genuinely important gaps in the original request.
-- [ ] Professional recommendations are specific and relevant.
-- [ ] Primary evidence is preferred over processed summaries where appropriate.
-- [ ] Evidence sources have identifiable limitations.
-- [ ] Methods and tools are concrete and justified.
-- [ ] Independent verification is defined.
-- [ ] Acceptance criteria are observable and testable.
-- [ ] Potential falsifying evidence is considered.
-- [ ] The rewritten prompt preserves the original objective.
-- [ ] The rewrite improves depth without unnecessarily expanding scope.
-- [ ] Another competent professional or agent can execute the rewritten prompt without guessing the methodology.
-- [ ] The rewritten prompt is self-contained.
-- [ ] The rewritten prompt is provided in a standalone raw Markdown code block.
-- [ ] The analysis is outside the raw Markdown code block.
+- [Input] The analysis identifies genuinely important gaps in the original request.
+- [Input] Professional recommendations are specific and relevant.
+- [Input] Primary evidence is preferred over processed summaries where appropriate.
+- [Input] Evidence sources have identifiable limitations.
+- [Input] Methods and tools are concrete and justified.
+- [Input] Independent verification is defined.
+- [Input] Acceptance criteria are observable and testable.
+- [Input] Potential falsifying evidence is considered.
+- [Input] Important conclusions are supported by observable evidence.
+- [Input] Hypotheses are distinguished from verified facts.
+- [Input] Empirical experiments or measurements are used where appropriate.
+- [Input] Experimental procedures and conditions are reproducible.
+- [Input] Results are compared against appropriate baselines or acceptance criteria.
+- [Input] Contradictory and falsifying evidence is considered.
+- [Input] Actual experimental results are distinguished from expected results.
+- [Input] Unverified claims and limitations are explicitly disclosed.
+- [Input] No experiment, measurement, or verification result has been fabricated.
+- [Input] The rewritten prompt preserves the original objective.
+- [Input] The rewrite improves depth without unnecessarily expanding scope.
+- [Input] Another competent professional or agent can execute the rewritten prompt without guessing the methodology.
+- [Input] The rewritten prompt is self-contained.
+- [Input] The rewritten prompt is provided in a standalone raw Markdown code block.
+- [Input] The analysis is outside the raw Markdown code block.
 
 If any criterion is not satisfied, improve the analysis before presenting the result.
 
@@ -278,6 +348,9 @@ If any criterion is not satisfied, improve the analysis before presenting the re
 - Do not force all four analytical steps into artificial or irrelevant recommendations when a particular step has limited applicability. Explain why instead.
 - Do not ask unnecessary clarification questions when reasonable assumptions can be stated explicitly.
 - Preserve the user's original language unless there is a clear reason to change it.
+- Do not demand empirical experiments when formal proofs, logical derivations, authoritative specifications, or other verification methods are more appropriate.
+- Never present theoretical expectations as experimentally demonstrated results.
+- Never manufacture certainty when the available evidence is inconclusive.
 
 ## Success Criteria
 
@@ -289,6 +362,13 @@ It is a prompt that causes the next agent or professional to:
 - Examine stronger evidence than they would otherwise use.
 - Apply more appropriate investigative methods.
 - Challenge assumptions and alternative explanations.
+- Form testable hypotheses instead of relying on intuition.
+- Use empirical experiments and measurements where appropriate.
+- Reproduce important findings.
+- Attempt to falsify conclusions rather than merely confirm them.
 - Produce results that can be independently verified.
+- Explicitly communicate uncertainty and limitations.
 
-**Ultimate test: Does the rewritten prompt produce materially more trustworthy, accurate, and defensible work without unnecessarily increasing the scope of the original task?**
+Ultimate test:
+
+Does the rewritten prompt produce materially more trustworthy, accurate, empirically supported, and defensible work without unnecessarily increasing the scope of the original task?
