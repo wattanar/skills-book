@@ -14,6 +14,7 @@ npx skills add wattanar/skills-book
 
 | Skill | Description |
 | --- | --- |
+| [`application-security`](skills/application-security/SKILL.md) | Acts as a senior application security engineer and authorized penetration tester: assess applications across programming languages, frameworks, platforms, APIs, infrastructure, and deployment environments, discover attack surfaces, validate vulnerabilities empirically using OWASP and established security standards, and deliver prioritized remediations verified by security regression, integration, and end-to-end testing. |
 | [`deepen-the-task`](skills/deepen-the-task/SKILL.md) | Transforms shallow tasks and prompts into rigorous, evidence-driven, independently verifiable tasks by identifying professional gaps, primary evidence, domain-specific methods, and objective verification criteria, then producing a ready-to-use rewritten prompt. |
 | [`find-state-machines`](skills/find-state-machines/SKILL.md) | Identifies explicit and implicit state machines in application code, detects invalid states and transitions that the code can actually reach, and implements prioritized fixes with regression tests. |
 | [`meaningful-application-logging`](skills/meaningful-application-logging/SKILL.md) | Audits application logging and execution flows, identifies observability gaps, and implements structured, high-signal log events that support incident investigation. |
