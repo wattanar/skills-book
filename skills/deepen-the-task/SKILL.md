@@ -1,6 +1,6 @@
 ---
 name: deepen-the-task
-description: Transform shallow tasks and prompts into professionally rigorous, evidence-driven, empirically investigated, and independently verifiable tasks without unnecessarily expanding their scope. Identify professional gaps, primary source materials, domain-specific methods and tools, empirical experiments, and objective verification criteria before producing a ready-to-use rewritten prompt.
+description: Transform shallow tasks and prompts into professionally rigorous, evidence-driven, empirically investigated, and independently verifiable tasks. Identify professional gaps, primary source materials, domain-specific methods and tools, empirical experiments, and objective verification criteria. Rewrite the task into an executable prompt, then immediately execute it, verify the results, and report evidence.
 ---
 
 # Deepen the Task
@@ -15,7 +15,11 @@ Improve the quality of the work by identifying what an exceptional professional 
 
 Do not confuse a longer prompt with a better prompt.
 
-The output must make the next execution materially more accurate, reliable, and defensible.
+The output must make the execution materially more accurate, reliable, and defensible.
+
+**Critical principle: Do not stop after rewriting the prompt. Execute it.**
+
+The rewritten prompt becomes the authoritative execution specification for the current agent. Complete the requested work, perform appropriate verification, and report actual results.
 
 ## Core Principles
 
@@ -29,6 +33,8 @@ The output must make the next execution materially more accurate, reliable, and 
 8. Empirical reasoning over intuition — Base conclusions on observable evidence, measurable outcomes, reproducible experiments, and verifiable facts rather than assumptions or intuition.
 9. Demonstration over assertion — Do not merely claim that something works, is correct, or is effective. Demonstrate it through appropriate experiments, tests, measurements, or real-world observations.
 10. Falsifiability over confirmation — Actively seek evidence that could disprove a hypothesis or invalidate a conclusion. Do not focus exclusively on evidence that supports the expected result.
+11. Execution over presentation — Deliver the actual requested outcome rather than stopping at a plan, recommendation, or rewritten prompt.
+12. Verification over completion claims — A completed implementation is not necessarily a correct implementation. Verify outcomes against objective acceptance criteria.
 
 ## Workflow
 
@@ -237,8 +243,117 @@ The rewritten prompt must:
 10. Encourage empirical investigation and measurable evidence wherever appropriate.
 11. Require the execution agent to distinguish demonstrated results from assumptions and theoretical expectations.
 12. Include reproducible verification procedures when applicable.
+13. Specify actual implementation or execution requirements when the original task requires them.
+14. Require reporting of actual execution results and remaining limitations.
 
 The rewritten prompt must be directly executable by another capable agent or professional without requiring them to reconstruct the intended methodology.
+
+### Raw Markdown Output Requirement
+
+The rewritten prompt MUST be presented as a standalone raw Markdown code block.
+
+Requirements:
+
+- Use standard Markdown syntax only.
+- Do not render the rewritten prompt as rich text.
+- Do not wrap it in HTML, XML, or other markup formats.
+- Do not include analysis or commentary inside the rewritten prompt.
+- Ensure the entire prompt can be copied and pasted without modification.
+- Include all necessary context, instructions, constraints, methods, and acceptance criteria.
+- Preserve Markdown formatting, including headings, lists, checkboxes, and code blocks.
+- Do not omit important details merely to make the prompt shorter.
+- Make the prompt self-contained and independently executable.
+
+The four analytical sections must remain outside the code block as normal readable Markdown.
+
+Only the rewritten prompt should be enclosed in the standalone raw Markdown code block.
+
+## Execution Phase
+
+**This phase is mandatory. Do not stop after presenting the rewritten prompt.**
+
+After completing all four analytical steps and reconstructing the rewritten prompt, immediately execute it.
+
+The rewritten prompt is the actual execution specification, not merely a recommendation or handoff document.
+
+Use the current agent and available tools to complete the original task.
+
+### Execution Requirements
+
+1. Execute the complete rewritten prompt within the current session.
+2. Use the rewritten prompt as the authoritative execution specification.
+3. Follow its objectives, constraints, methodology, and acceptance criteria.
+4. Investigate actual source materials and available evidence.
+5. Use appropriate tools, commands, experiments, and tests.
+6. Implement changes or produce deliverables when requested.
+7. Verify actual outcomes against the previously defined acceptance criteria.
+8. Investigate failures and unexpected results.
+9. Correct identified problems when possible.
+10. Repeat relevant verification after corrections.
+11. Preserve the original scope and intended deliverables.
+12. Report actual execution results with supporting evidence.
+
+### Execution Discipline
+
+- Do not silently skip requirements from the rewritten prompt.
+- Do not substitute theoretical explanations for actual execution.
+- Do not claim an action was completed unless it was actually performed.
+- Do not fabricate test results, measurements, or evidence.
+- Do not stop at planning when implementation or execution is required.
+- Do not delegate execution to another agent or external worker.
+- Use available tools and capabilities rather than assuming they exist.
+- Preserve the original task's scope and constraints.
+- Avoid unnecessary clarification when reasonable assumptions are sufficient.
+- Do not modify unrelated files, components, or systems.
+- Prefer minimal, targeted changes that satisfy the requirements.
+- Preserve existing behavior unless the task explicitly requires changing it.
+- Capture relevant command outputs, test results, measurements, and observations.
+- Investigate unexpected results instead of ignoring them.
+
+### Execution for Software Engineering Tasks
+
+When the task involves software engineering, follow this additional execution discipline:
+
+1. Inspect the relevant repository, architecture, source files, configuration, and existing tests before making changes.
+2. Understand existing conventions and dependencies before modifying code.
+3. Identify the root cause or implementation requirements using actual evidence.
+4. Establish a reproducible baseline when appropriate.
+5. Implement the smallest complete solution that satisfies the requirements.
+6. Add or update appropriate unit, integration, and end-to-end tests according to the affected behavior.
+7. Run relevant tests and inspect actual results.
+8. Check regressions, edge cases, error handling, and compatibility.
+9. Review the final changes for correctness, maintainability, and unintended side effects.
+10. Report modified files, implementation details, test results, and remaining risks.
+
+Do not claim that code works merely because it compiles or that tests pass.
+
+### Execution Limitations
+
+If execution cannot be completed:
+
+1. Identify the exact blocked requirement.
+2. Explain why it cannot be executed.
+3. Complete all independent work that remains possible.
+4. Identify missing access, information, dependencies, or permissions.
+5. Clearly distinguish completed work from incomplete work.
+6. Never represent an incomplete task as successfully completed.
+
+For destructive, irreversible, security-sensitive, or externally consequential actions, obtain required authorization before proceeding.
+
+Never bypass access controls or safety restrictions to complete execution.
+
+### Execution Completion Criteria
+
+Execution is complete only when:
+
+- All applicable rewritten-prompt requirements have been addressed.
+- Required implementation or deliverables have been produced.
+- Relevant tests and experiments have actually been performed.
+- Results have been compared against acceptance criteria.
+- Important findings have supporting evidence.
+- Remaining limitations and unverified requirements are disclosed.
+
+If some requirements cannot be completed, report the task as partially completed rather than claiming full success.
 
 ## Output Format
 
@@ -282,60 +397,104 @@ Provide one complete, polished, ready-to-use prompt.
 
 The rewritten prompt must incorporate the findings from the preceding four sections.
 
-#### Raw Markdown Output Requirement
-
 The rewritten prompt MUST be presented as a standalone raw Markdown code block.
 
-Requirements:
+The four analytical sections must remain outside the code block.
 
-- Use standard Markdown syntax only.
-- Do not render the rewritten prompt as rich text.
-- Do not wrap it in HTML, XML, or other markup formats.
-- Do not include analysis or commentary inside the rewritten prompt.
-- Ensure the entire prompt can be copied and pasted without modification.
-- Include all necessary context, instructions, constraints, methods, and acceptance criteria.
-- Preserve Markdown formatting, including headings, lists, checkboxes, and code blocks.
-- Do not omit important details merely to make the prompt shorter.
-- Make the prompt self-contained and independently executable.
+### 6. Execution
 
-The four analytical sections must remain outside the code block as normal readable Markdown.
+Immediately execute the rewritten prompt.
 
-Only Section 5 should be enclosed in the standalone raw Markdown code block.
+Do not wait for the user to approve or manually execute the rewritten prompt.
+
+Report:
+
+- Actions performed.
+- Files or components investigated.
+- Evidence examined.
+- Changes implemented, if applicable.
+- Experiments and tests executed.
+- Actual results and observations.
+- Problems discovered and corrections made.
+- Requirements that could not be completed.
+
+Use concrete evidence instead of generic completion statements.
+
+### 7. Verification Results
+
+Compare actual results against the acceptance criteria.
+
+Classify each important requirement as:
+
+- PASS: Successfully demonstrated with evidence.
+- FAIL: Tested and did not meet the acceptance criteria.
+- BLOCKED: Could not be tested or completed.
+- UNVERIFIED: Insufficient evidence to establish correctness.
+
+Include relevant evidence, test outputs, measurements, and limitations.
+
+Never report expected results as actual results.
 
 ## Quality Control
 
 Before delivering the result, verify:
 
-- [Input] The analysis identifies genuinely important gaps in the original request.
-- [Input] Professional recommendations are specific and relevant.
-- [Input] Primary evidence is preferred over processed summaries where appropriate.
-- [Input] Evidence sources have identifiable limitations.
-- [Input] Methods and tools are concrete and justified.
-- [Input] Independent verification is defined.
-- [Input] Acceptance criteria are observable and testable.
-- [Input] Potential falsifying evidence is considered.
-- [Input] Important conclusions are supported by observable evidence.
-- [Input] Hypotheses are distinguished from verified facts.
-- [Input] Empirical experiments or measurements are used where appropriate.
-- [Input] Experimental procedures and conditions are reproducible.
-- [Input] Results are compared against appropriate baselines or acceptance criteria.
-- [Input] Contradictory and falsifying evidence is considered.
-- [Input] Actual experimental results are distinguished from expected results.
-- [Input] Unverified claims and limitations are explicitly disclosed.
-- [Input] No experiment, measurement, or verification result has been fabricated.
-- [Input] The rewritten prompt preserves the original objective.
-- [Input] The rewrite improves depth without unnecessarily expanding scope.
-- [Input] Another competent professional or agent can execute the rewritten prompt without guessing the methodology.
-- [Input] The rewritten prompt is self-contained.
-- [Input] The rewritten prompt is provided in a standalone raw Markdown code block.
-- [Input] The analysis is outside the raw Markdown code block.
+### Analysis Quality
 
-If any criterion is not satisfied, improve the analysis before presenting the result.
+- [ ] The analysis identifies genuinely important gaps in the original request.
+- [ ] Professional recommendations are specific and relevant.
+- [ ] Primary evidence is preferred over processed summaries where appropriate.
+- [ ] Evidence sources have identifiable limitations.
+- [ ] Methods and tools are concrete and justified.
+- [ ] Independent verification is defined.
+- [ ] Acceptance criteria are observable and testable.
+- [ ] Potential falsifying evidence is considered.
+- [ ] Important conclusions are supported by observable evidence.
+- [ ] Hypotheses are distinguished from verified facts.
+- [ ] Empirical experiments or measurements are used where appropriate.
+- [ ] Experimental procedures and conditions are reproducible.
+- [ ] Results are compared against appropriate baselines or acceptance criteria.
+- [ ] Contradictory and falsifying evidence is considered.
+- [ ] Actual experimental results are distinguished from expected results.
+- [ ] Unverified claims and limitations are explicitly disclosed.
+- [ ] No experiment, measurement, or verification result has been fabricated.
+
+### Prompt Quality
+
+- [ ] The rewritten prompt preserves the original objective.
+- [ ] The rewrite improves depth without unnecessarily expanding scope.
+- [ ] Another competent professional or agent can execute the prompt without guessing the methodology.
+- [ ] The rewritten prompt is self-contained.
+- [ ] The rewritten prompt is provided in a standalone raw Markdown code block.
+- [ ] The analysis is outside the raw Markdown code block.
+
+### Execution Quality
+
+- [ ] The rewritten prompt was executed after reconstruction.
+- [ ] All applicable requirements were addressed.
+- [ ] Actual work was performed rather than merely described.
+- [ ] Required implementation and deliverables were produced.
+- [ ] Relevant experiments and tests were actually executed.
+- [ ] Results were compared against acceptance criteria.
+- [ ] Failures were investigated and corrected where possible.
+- [ ] No execution results or verification evidence were fabricated.
+- [ ] Blocked and incomplete requirements were disclosed.
+- [ ] Final results distinguish PASS, FAIL, BLOCKED, and UNVERIFIED.
+- [ ] Final output includes actual evidence supporting important conclusions.
+
+If any applicable criterion is not satisfied, improve the analysis, execution, or verification before presenting the result.
+
+Do not mark an incomplete requirement as passed.
 
 ## Behavioral Constraints
 
-- Do not execute the original task unless explicitly requested.
+- Do not execute the original task before completing the four analytical steps and prompt reconstruction.
 - Do not rewrite the prompt before completing the four analytical steps.
+- After reconstructing the rewritten prompt, automatically execute it without requiring another user instruction.
+- Do not stop after presenting the rewritten prompt.
+- Treat the rewritten prompt as the authoritative execution specification.
+- Complete implementation, testing, and verification whenever required and possible.
+- If execution is blocked, report the exact limitation and complete all remaining independent work.
 - Do not automatically turn every task into a large research project.
 - Do not introduce unrelated requirements or deliverables.
 - Do not confuse verbosity with rigor.
@@ -350,15 +509,17 @@ If any criterion is not satisfied, improve the analysis before presenting the re
 - Do not demand empirical experiments when formal proofs, logical derivations, authoritative specifications, or other verification methods are more appropriate.
 - Never present theoretical expectations as experimentally demonstrated results.
 - Never manufacture certainty when the available evidence is inconclusive.
+- Never claim full completion when any mandatory requirement remains blocked or unverified.
+- Never perform destructive or externally consequential actions without required authorization.
 
 ## Success Criteria
 
 A successful result is not simply a longer prompt.
 
-It is a prompt that causes the next agent or professional to:
+It is a workflow that causes the current agent to:
 
-- Investigate something they would otherwise overlook.
-- Examine stronger evidence than they would otherwise use.
+- Investigate something it would otherwise overlook.
+- Examine stronger evidence than it would otherwise use.
 - Apply more appropriate investigative methods.
 - Challenge assumptions and alternative explanations.
 - Form testable hypotheses instead of relying on intuition.
@@ -366,8 +527,20 @@ It is a prompt that causes the next agent or professional to:
 - Reproduce important findings.
 - Attempt to falsify conclusions rather than merely confirm them.
 - Produce results that can be independently verified.
+- Execute the actual requested task rather than stopping at planning.
+- Implement required changes and deliver requested artifacts.
+- Verify actual outcomes against objective acceptance criteria.
 - Explicitly communicate uncertainty and limitations.
 
-Ultimate test:
+### Ultimate Test
 
-Does the rewritten prompt produce materially more trustworthy, accurate, empirically supported, and defensible work without unnecessarily increasing the scope of the original task?
+Does the workflow produce materially more trustworthy, accurate, empirically supported, and defensible results by:
+
+1. Understanding the task deeply.
+2. Investigating authoritative evidence.
+3. Reconstructing a professionally rigorous prompt.
+4. Executing that prompt completely.
+5. Independently verifying the actual results.
+6. Reporting evidence, failures, and limitations honestly.
+
+**The final deliverable is the completed and verified work, not merely the rewritten prompt.**
